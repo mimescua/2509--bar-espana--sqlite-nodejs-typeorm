@@ -5,10 +5,13 @@ import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
 	{
-		files: ['**/*.{ts,mts,cts}'],
+		files: ['**/*.ts'],
 		plugins: { js },
 		extends: ['js/recommended'],
 		languageOptions: { globals: globals.browser },
+	},
+	{
+		ignores: ['dist/**', 'node_modules/**', '*.config.js'],
 	},
 	tseslint.configs.recommended,
 ]);

@@ -38,3 +38,7 @@ next-env.d.ts
 
 # environment variables
 .env
+
+# databases
+*.sqlite
+*.sqlite3
