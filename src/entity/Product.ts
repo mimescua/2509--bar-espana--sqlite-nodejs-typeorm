@@ -11,17 +11,17 @@ export class Product {
 	@Column()
 	name: string;
 
-	@Column()
-	description: string;
+	@Column({ nullable: true })
+	description?: string;
 
-	@Column()
+	@Column('decimal', { precision: 10, scale: 2 })
 	price: number;
 
 	@Column()
 	active: boolean;
 
-	@Column()
-	imgurl: string;
+	@Column({ nullable: true })
+	imgurl?: string;
 
 	@ManyToOne(() => Category, (category) => category.products)
 	category: Category;

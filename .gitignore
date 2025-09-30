@@ -42,3 +42,5 @@ next-env.d.ts
 # databases
 *.sqlite
 *.sqlite3
+data.json
+uploads

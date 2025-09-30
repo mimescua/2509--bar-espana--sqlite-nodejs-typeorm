@@ -11,8 +11,8 @@ export class Category {
 	@Column()
 	name: string;
 
-	@Column()
-	description: string;
+	@Column({ nullable: true })
+	description?: string;
 
 	@Column()
 	sortorder: number;
@@ -20,6 +20,6 @@ export class Category {
 	@Column()
 	active: boolean;
 
-	@OneToMany(() => Product, (product) => product.category)
+	@OneToMany(() => Product, (product) => product.category, { cascade: true })
 	products: Product[];
 }

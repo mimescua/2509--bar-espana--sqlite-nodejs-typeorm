@@ -7,7 +7,7 @@ export const AppDataSource = new DataSource({
 	// type: 'sqlite',
 	type: 'better-sqlite3',
 	database: process.env.DB_NAME || 'db.sqlite',
-	synchronize: true, // auto-create schema in dev
+	synchronize: true,
 	logging: true,
 	entities: [Product, Category],
 	// entities: [__dirname + '/**/*.entity/*.{js,ts}'],
