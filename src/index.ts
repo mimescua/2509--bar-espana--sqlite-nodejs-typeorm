@@ -6,6 +6,11 @@ import { AppDataSource } from './data-source';
 import { menuRouter } from './routes/menu.routes';
 import { categoryRouter } from './routes/category.routes';
 import { productRouter } from './routes/product.routes';
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerOptions } from './utils';
+
+const swaggerDocs = swaggerJSDoc(swaggerOptions);
 
 const app = express();
 app.use(cors());
@@ -14,6 +19,8 @@ app.use(express.json());
 AppDataSource.initialize()
 	.then(() => {
 		console.log('Data Source has been initialized!');
+
+		app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 		app.use('/menu', menuRouter);
 		app.use('/categories', categoryRouter);
